@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#efece4" />
+    <meta name="author" content="Formline Studio" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>ISO 286 Hole &amp; Shaft Fit Calculator (H7/g6, H7/p6, H7/h6) | Formline Studio</title>
+    <meta name="description" content="Free ISO 286 fit calculator: hole and shaft limits, deviations in µm, min/max clearance or interference, and fit type for H7/g6, H7/p6, H7/h6, H7/js6 and more." />
+    <link rel="canonical" href="https://exxylxx.github.io/formline-tools/iso-286-fit-calculator/" />
+    <meta property="og:site_name" content="Formline Studio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://exxylxx.github.io/formline-tools/iso-286-fit-calculator/" />
+    <meta property="og:title" content="ISO 286 Hole &amp; Shaft Fit Calculator (H7/g6, H7/p6, H7/h6) | Formline Studio" />
+    <meta property="og:description" content="Free ISO 286 fit calculator: hole and shaft limits, deviations in µm, min/max clearance or interference, and fit type for H7/g6, H7/p6, H7/h6, H7/js6 and more." />
+    <meta property="og:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Formline Studio free engineering calculators" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ISO 286 Hole &amp; Shaft Fit Calculator (H7/g6, H7/p6, H7/h6) | Formline Studio" />
+    <meta name="twitter:description" content="Free ISO 286 fit calculator: hole and shaft limits, deviations in µm, min/max clearance or interference, and fit type for H7/g6, H7/p6, H7/h6, H7/js6 and more." />
+    <meta name="twitter:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "SoftwareApplication"], "name": "ISO 286 Hole and Shaft Fit Calculator", "url": "https://exxylxx.github.io/formline-tools/iso-286-fit-calculator/", "description": "Free ISO 286 fit calculator: hole and shaft limits, deviations in µm, min/max clearance or interference, and fit type for H7/g6, H7/p6, H7/h6, H7/js6 and more.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "Formline Studio", "url": "https://exxylxx.github.io/formline-tools/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does H7/g6 mean?", "acceptedAnswer": {"@type": "Answer", "text": "H7 is the hole tolerance (lower deviation zero, IT7 grade) and g6 is the shaft (small negative fundamental deviation, IT6 grade). Together they give a close sliding clearance fit."}}, {"@type": "Question", "name": "How do I tell if a fit is clearance, transition or interference?", "acceptedAnswer": {"@type": "Answer", "text": "Compare limits: if the smallest hole is larger than the largest shaft it is clearance; if the largest hole is smaller than the smallest shaft it is interference; otherwise it is a transition fit."}}, {"@type": "Question", "name": "What is the best fit for a press fit?", "acceptedAnswer": {"@type": "Answer", "text": "H7/p6 is a light press (interference) fit for locational parts, and H7/s6 is a medium drive fit. Check the maximum interference against your hub stress."}}, {"@type": "Question", "name": "Which diameter ranges does the calculator cover?", "acceptedAnswer": {"@type": "Answer", "text": "Nominal sizes over 1 mm up to and including 500 mm, following ISO 286-1 and ISO 286-2 tables."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Formline Studio calculators", "item": "https://exxylxx.github.io/formline-tools/"}, {"@type": "ListItem", "position": 2, "name": "ISO 286 Hole and Shaft Fit Calculator", "item": "https://exxylxx.github.io/formline-tools/iso-286-fit-calculator/"}]}</script>
+    
+    <link rel="stylesheet" href="../assets/seo.css">
+    <script src="../assets/iso286.js" defer></script>
+    <script src="../assets/fit-ui.js" defer></script>
+  </head>
+  <body class="fl-fit">
+    <header class="fl-top"><div class="fl-wrap fl-topin"><a class="fl-brand" href="../">Formline Studio</a><nav aria-label="Calculators"><a href="../iso-2768-tolerance-calculator/">ISO 2768</a><a href="../iso-286-fit-calculator/" aria-current="page">ISO 286</a><a href="../cad-material-weight-calculator/">Weight</a><a href="../3d-print-cost-calculator/">Print cost</a></nav>
+    <a class="fl-btn sm" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=iso-286-fit-calculator" target="_blank" rel="noopener noreferrer">Hire on Fiverr</a></div></header>
+    <main class="fl-wrap">
+      <p class="fl-kicker">Engineering calculators</p>
+      <h1>ISO 286 hole & shaft fit calculator</h1>
+      <p class="fl-lead">Enter a nominal diameter (1–500 mm) and choose a preferred fit to get limits, deviations and clearance or interference per ISO 286.</p>
+      <form id="fitform" class="fl-card" onsubmit="return false">
+        <label>Nominal diameter (mm)<input id="dia" type="number" inputmode="decimal" min="1" max="500" step="any" value="25"></label>
+        <label>Fit (hole / shaft)<select id="fit"></select></label>
+      </form>
+      <div id="result" class="fl-card" aria-live="polite"><p>Loading…</p></div>
+      <noscript><p>This calculator needs JavaScript. See the reference table and FAQ below.</p></noscript>
+    </main>
+    <section class="fl-seo" aria-label="Reference and FAQ"><div class="fl-wrap"><h2>Common ISO 286 preferred fits (hole basis)</h2><table><thead><tr><th scope="col">Fit</th><th scope="col">Typical use</th><th scope="col">Type</th></tr></thead><tbody><tr><td>H7/g6</td><td>Close sliding fit</td><td>Clearance</td></tr><tr><td>H7/f7</td><td>Running fit</td><td>Clearance</td></tr><tr><td>H7/h6</td><td>Locational clearance</td><td>Clearance (min. zero)</td></tr><tr><td>H7/js6</td><td>Easy-assembly locational</td><td>Transition</td></tr><tr><td>H7/k6</td><td>Locational transition</td><td>Transition</td></tr><tr><td>H7/m6</td><td>Fixed locational</td><td>Transition</td></tr><tr><td>H7/n6</td><td>Tight locational</td><td>Transition / interference</td></tr><tr><td>H7/p6</td><td>Light press</td><td>Interference</td></tr><tr><td>H7/s6</td><td>Medium drive</td><td>Interference</td></tr><tr><td>H8/f7</td><td>Free running</td><td>Clearance</td></tr><tr><td>H9/d9</td><td>Loose running</td><td>Clearance</td></tr><tr><td>H11/c11</td><td>Very loose running</td><td>Clearance</td></tr></tbody></table><h2>Frequently asked questions</h2><details open><summary>What does H7/g6 mean?</summary><p>H7 is the hole tolerance (lower deviation zero, IT7 grade) and g6 is the shaft (small negative fundamental deviation, IT6 grade). Together they give a close sliding clearance fit.</p></details><details open><summary>How do I tell if a fit is clearance, transition or interference?</summary><p>Compare limits: if the smallest hole is larger than the largest shaft it is clearance; if the largest hole is smaller than the smallest shaft it is interference; otherwise it is a transition fit.</p></details><details open><summary>What is the best fit for a press fit?</summary><p>H7/p6 is a light press (interference) fit for locational parts, and H7/s6 is a medium drive fit. Check the maximum interference against your hub stress.</p></details><details open><summary>Which diameter ranges does the calculator cover?</summary><p>Nominal sizes over 1 mm up to and including 500 mm, following ISO 286-1 and ISO 286-2 tables.</p></details><h2>Related calculators</h2><ul class="fl-links"><li><a href="../iso-2768-tolerance-calculator/">ISO 2768 tolerance calculator</a></li><li><a href="../cad-material-weight-calculator/">CAD material weight calculator</a></li><li><a href="../3d-print-cost-calculator/">3D print cost calculator</a></li></ul><div class="fl-cta"><h2>Need this part designed or drawn?</h2><p>Formline Studio models CAD parts, produces 2D engineering drawings and renders.</p>
+<p><a class="fl-btn" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=iso-286-fit-calculator" target="_blank" rel="noopener noreferrer">Hire Formline Studio on Fiverr</a>
+<a class="fl-btn alt" href="https://formlinestudio.gumroad.com/l/ngafxx?utm_source=formline-tools&utm_medium=calc&utm_campaign=iso-286-fit-calculator" target="_blank" rel="noopener noreferrer">Get the parametric STEP/STL desk pack on Gumroad</a></p></div><p class="fl-foot">© Formline Studio · <a href="https://github.com/exxylxx/formline-tools">Source on GitHub</a></p></div></section>
+  </body>
+</html>

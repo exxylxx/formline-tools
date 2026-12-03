@@ -6,28 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#efece4" />
     <meta name="author" content="Formline Studio" />
-    <meta name="robots" content="index,follow" />
-    <title>3D Print Cost and Quote Calculator | Formline Studio</title>
-    <meta
-      name="description"
-      content="Price a 3D print from filament weight, spool cost, print time, power, electricity, machine rate, waste buffer, and target profit margin. Itemized cost and suggested quote."
-    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>3D Print Cost Calculator with Profit Margin &amp; Quote | Formline Studio</title>
+    <meta name="description" content="Free 3D print cost calculator: filament, electricity, machine time, waste buffer and target profit margin, with an itemised cost and suggested selling price." />
+    <link rel="canonical" href="https://exxylxx.github.io/formline-tools/3d-print-cost-calculator/" />
     <meta property="og:site_name" content="Formline Studio" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="3D Print Cost and Quote Calculator | Formline Studio" />
-    <meta
-      property="og:description"
-      content="Price a 3D print from filament weight, spool cost, print time, power, electricity, machine rate, waste buffer, and target profit margin. Itemized cost and suggested quote."
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="3D Print Cost and Quote Calculator | Formline Studio" />
-    <meta
-      name="twitter:description"
-      content="Price a 3D print from filament weight, spool cost, print time, power, electricity, machine rate, waste buffer, and target profit margin. Itemized cost and suggested quote."
-    />
-    <script type="module" crossorigin src="../assets/main-CYxC7tPF.js"></script>
+    <meta property="og:url" content="https://exxylxx.github.io/formline-tools/3d-print-cost-calculator/" />
+    <meta property="og:title" content="3D Print Cost Calculator with Profit Margin &amp; Quote | Formline Studio" />
+    <meta property="og:description" content="Free 3D print cost calculator: filament, electricity, machine time, waste buffer and target profit margin, with an itemised cost and suggested selling price." />
+    <meta property="og:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Formline Studio free engineering calculators" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="3D Print Cost Calculator with Profit Margin &amp; Quote | Formline Studio" />
+    <meta name="twitter:description" content="Free 3D print cost calculator: filament, electricity, machine time, waste buffer and target profit margin, with an itemised cost and suggested selling price." />
+    <meta name="twitter:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "SoftwareApplication"], "name": "3D Print Cost and Quote Calculator", "url": "https://exxylxx.github.io/formline-tools/3d-print-cost-calculator/", "description": "Free 3D print cost calculator: filament, electricity, machine time, waste buffer and target profit margin, with an itemised cost and suggested selling price.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "Formline Studio", "url": "https://exxylxx.github.io/formline-tools/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I price a 3D print and set a margin?", "acceptedAnswer": {"@type": "Answer", "text": "Add filament, electricity and machine cost, apply a waste buffer, then divide by (1 − margin) to reach a selling price with a target gross margin."}}, {"@type": "Question", "name": "What is a reasonable machine rate per hour?", "acceptedAnswer": {"@type": "Answer", "text": "Many sellers use $1–$3 per hour to cover printer wear, maintenance and failure risk. Use your own numbers."}}, {"@type": "Question", "name": "Why divide by (1 − margin) instead of multiplying?", "acceptedAnswer": {"@type": "Answer", "text": "A 40% gross margin means profit is 40% of the price, so price = cost / 0.6, not cost × 1.4."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Formline Studio calculators", "item": "https://exxylxx.github.io/formline-tools/"}, {"@type": "ListItem", "position": 2, "name": "3D Print Cost and Quote Calculator", "item": "https://exxylxx.github.io/formline-tools/3d-print-cost-calculator/"}]}</script>
+    
+    <script type="module" crossorigin src="../assets/main-v11.js"></script>
     <link rel="stylesheet" crossorigin href="../assets/main-Dvfr9HxJ.css">
+    <link rel="stylesheet" href="../assets/seo.css">
   </head>
   <body>
     <div id="root" data-page="print">
@@ -35,7 +38,11 @@
         <h1>3D print cost and quote calculator</h1>
         <p>Itemized filament, energy, and machine cost, plus a waste buffer and a gross-margin quote.</p>
         <p><a href="../">Formline Studio calculators</a></p>
-      </article>
+      <p><a href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=3d-print-cost-calculator">Hire Formline Studio on Fiverr</a> · <a href="https://formlinestudio.gumroad.com/l/ngafxx?utm_source=formline-tools&utm_medium=calc&utm_campaign=3d-print-cost-calculator">Parametric desk pack on Gumroad</a></p></article>
     </div>
+  
+    <section class="fl-seo" aria-label="Reference and FAQ"><div class="fl-wrap"><h2>3D print pricing formula</h2><ul><li>Filament cost = grams × (spool price ÷ spool grams)</li><li>Energy cost = power (kW) × print hours × electricity rate</li><li>Machine cost = print hours × machine rate</li><li>Subtotal = (filament + energy + machine) × (1 + waste buffer)</li><li>Suggested quote = subtotal ÷ (1 − target gross margin)</li></ul><h2>Frequently asked questions</h2><details open><summary>How do I price a 3D print and set a margin?</summary><p>Add filament, electricity and machine cost, apply a waste buffer, then divide by (1 − margin) to reach a selling price with a target gross margin.</p></details><details open><summary>What is a reasonable machine rate per hour?</summary><p>Many sellers use $1–$3 per hour to cover printer wear, maintenance and failure risk. Use your own numbers.</p></details><details open><summary>Why divide by (1 − margin) instead of multiplying?</summary><p>A 40% gross margin means profit is 40% of the price, so price = cost / 0.6, not cost × 1.4.</p></details><h2>Related calculators</h2><ul class="fl-links"><li><a href="../iso-2768-tolerance-calculator/">ISO 2768 tolerance calculator</a></li><li><a href="../cad-material-weight-calculator/">CAD material weight calculator</a></li><li><a href="../iso-286-fit-calculator/">ISO 286 fit calculator</a></li></ul><div class="fl-cta"><h2>Need this part designed or drawn?</h2><p>Formline Studio models CAD parts, produces 2D engineering drawings and renders.</p>
+<p><a class="fl-btn" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=3d-print-cost-calculator" target="_blank" rel="noopener noreferrer">Hire Formline Studio on Fiverr</a>
+<a class="fl-btn alt" href="https://formlinestudio.gumroad.com/l/ngafxx?utm_source=formline-tools&utm_medium=calc&utm_campaign=3d-print-cost-calculator" target="_blank" rel="noopener noreferrer">Get the parametric STEP/STL desk pack on Gumroad</a></p></div><p class="fl-foot">© Formline Studio · <a href="https://github.com/exxylxx/formline-tools">Source on GitHub</a></p></div></section>
   </body>
 </html>

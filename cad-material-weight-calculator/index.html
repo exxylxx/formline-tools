@@ -6,28 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#efece4" />
     <meta name="author" content="Formline Studio" />
-    <meta name="robots" content="index,follow" />
-    <title>CAD Material Weight Calculator | Formline Studio</title>
-    <meta
-      name="description"
-      content="Estimate part weight from volume or a block, cylinder, or tube. Handbook densities for 6061, 304, 1018, brass, titanium, ABS, PC, POM, nylon, PLA, PETG, and TPU."
-    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>CAD Material Weight Calculator &amp; Density Table | Formline Studio</title>
+    <meta name="description" content="Estimate part weight from CAD volume and material density. Free calculator with a density table for aluminium, steel, stainless, brass, titanium and 3D printing plastics." />
+    <link rel="canonical" href="https://exxylxx.github.io/formline-tools/cad-material-weight-calculator/" />
     <meta property="og:site_name" content="Formline Studio" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="CAD Material Weight Calculator | Formline Studio" />
-    <meta
-      property="og:description"
-      content="Estimate part weight from volume or a block, cylinder, or tube. Handbook densities for 6061, 304, 1018, brass, titanium, ABS, PC, POM, nylon, PLA, PETG, and TPU."
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="CAD Material Weight Calculator | Formline Studio" />
-    <meta
-      name="twitter:description"
-      content="Estimate part weight from volume or a block, cylinder, or tube. Handbook densities for 6061, 304, 1018, brass, titanium, ABS, PC, POM, nylon, PLA, PETG, and TPU."
-    />
-    <script type="module" crossorigin src="../assets/main-CYxC7tPF.js"></script>
+    <meta property="og:url" content="https://exxylxx.github.io/formline-tools/cad-material-weight-calculator/" />
+    <meta property="og:title" content="CAD Material Weight Calculator &amp; Density Table | Formline Studio" />
+    <meta property="og:description" content="Estimate part weight from CAD volume and material density. Free calculator with a density table for aluminium, steel, stainless, brass, titanium and 3D printing plastics." />
+    <meta property="og:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Formline Studio free engineering calculators" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CAD Material Weight Calculator &amp; Density Table | Formline Studio" />
+    <meta name="twitter:description" content="Estimate part weight from CAD volume and material density. Free calculator with a density table for aluminium, steel, stainless, brass, titanium and 3D printing plastics." />
+    <meta name="twitter:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "SoftwareApplication"], "name": "CAD Material Weight Calculator", "url": "https://exxylxx.github.io/formline-tools/cad-material-weight-calculator/", "description": "Estimate part weight from CAD volume and material density. Free calculator with a density table for aluminium, steel, stainless, brass, titanium and 3D printing plastics.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "Formline Studio", "url": "https://exxylxx.github.io/formline-tools/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate part weight from a CAD volume?", "acceptedAnswer": {"@type": "Answer", "text": "Weight = volume × density. Use consistent units: mm³ × (kg/m³ × 10⁻⁹) gives kilograms. Read the volume from your CAD mass-properties tool."}}, {"@type": "Question", "name": "What is the density of aluminium 6061 and steel?", "acceptedAnswer": {"@type": "Answer", "text": "Typical values are about 2,700 kg/m³ for aluminium 6061 and about 7,850 kg/m³ for mild steel. Check your supplier datasheet for exact alloys."}}, {"@type": "Question", "name": "Why does a printed part weigh less than the CAD solid weight?", "acceptedAnswer": {"@type": "Answer", "text": "FDM parts use infill and walls instead of a solid body, so the real mass is a fraction of volume × density."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Formline Studio calculators", "item": "https://exxylxx.github.io/formline-tools/"}, {"@type": "ListItem", "position": 2, "name": "CAD Material Weight Calculator", "item": "https://exxylxx.github.io/formline-tools/cad-material-weight-calculator/"}]}</script>
+    
+    <script type="module" crossorigin src="../assets/main-v11.js"></script>
     <link rel="stylesheet" crossorigin href="../assets/main-Dvfr9HxJ.css">
+    <link rel="stylesheet" href="../assets/seo.css">
   </head>
   <body>
     <div id="root" data-page="weight">
@@ -35,7 +38,11 @@
         <h1>CAD material weight estimator</h1>
         <p>Calculate part weight from volume or from a block, solid cylinder, or hollow tube.</p>
         <p><a href="../">Formline Studio calculators</a></p>
-      </article>
+      <p><a href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=cad-material-weight-calculator">Hire Formline Studio on Fiverr</a> · <a href="https://formlinestudio.gumroad.com/l/ngafxx?utm_source=formline-tools&utm_medium=calc&utm_campaign=cad-material-weight-calculator">Parametric desk pack on Gumroad</a></p></article>
     </div>
+  
+    <section class="fl-seo" aria-label="Reference and FAQ"><div class="fl-wrap"><h2>Common CAD material density table</h2><p>Typical values, kg/m³. Confirm against your supplier datasheet.</p><table><thead><tr><th scope="col">Material</th><th scope="col">Density (kg/m³)</th></tr></thead><tbody><tr><td>Aluminium 6061</td><td>2,700</td></tr><tr><td>Mild steel</td><td>7,850</td></tr><tr><td>Stainless steel 304</td><td>8,000</td></tr><tr><td>Brass</td><td>8,500</td></tr><tr><td>Copper</td><td>8,960</td></tr><tr><td>Titanium Ti-6Al-4V</td><td>4,430</td></tr><tr><td>PLA</td><td>1,240</td></tr><tr><td>PETG</td><td>1,270</td></tr><tr><td>ABS</td><td>1,040</td></tr><tr><td>Nylon (PA12)</td><td>1,010</td></tr></tbody></table><p>Formula: weight (kg) = volume (m³) × density (kg/m³). For a volume in mm³, multiply by 10⁻⁹.</p><h2>Frequently asked questions</h2><details open><summary>How do I calculate part weight from a CAD volume?</summary><p>Weight = volume × density. Use consistent units: mm³ × (kg/m³ × 10⁻⁹) gives kilograms. Read the volume from your CAD mass-properties tool.</p></details><details open><summary>What is the density of aluminium 6061 and steel?</summary><p>Typical values are about 2,700 kg/m³ for aluminium 6061 and about 7,850 kg/m³ for mild steel. Check your supplier datasheet for exact alloys.</p></details><details open><summary>Why does a printed part weigh less than the CAD solid weight?</summary><p>FDM parts use infill and walls instead of a solid body, so the real mass is a fraction of volume × density.</p></details><h2>Related calculators</h2><ul class="fl-links"><li><a href="../iso-2768-tolerance-calculator/">ISO 2768 tolerance calculator</a></li><li><a href="../3d-print-cost-calculator/">3D print cost calculator</a></li><li><a href="../iso-286-fit-calculator/">ISO 286 fit calculator</a></li></ul><div class="fl-cta"><h2>Need this part designed or drawn?</h2><p>Formline Studio models CAD parts, produces 2D engineering drawings and renders.</p>
+<p><a class="fl-btn" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=cad-material-weight-calculator" target="_blank" rel="noopener noreferrer">Hire Formline Studio on Fiverr</a>
+<a class="fl-btn alt" href="https://formlinestudio.gumroad.com/l/ngafxx?utm_source=formline-tools&utm_medium=calc&utm_campaign=cad-material-weight-calculator" target="_blank" rel="noopener noreferrer">Get the parametric STEP/STL desk pack on Gumroad</a></p></div><p class="fl-foot">© Formline Studio · <a href="https://github.com/exxylxx/formline-tools">Source on GitHub</a></p></div></section>
   </body>
 </html>
