@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#efece4" />
+    <meta name="author" content="Formline Studio" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>3D Print Time &amp; Filament Estimator (from Part Volume) | Formline Studio</title>
+    <meta name="description" content="Rough 3D-print filament mass and time from solid part volume and infill. Shows a range, not a single fake-precise number. Not a slicer replacement — verify in PrusaSlicer, Cura or Orca." />
+    <link rel="canonical" href="https://exxylxx.github.io/formline-tools/print-time-filament-calculator/" />
+    <meta property="og:site_name" content="Formline Studio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://exxylxx.github.io/formline-tools/print-time-filament-calculator/" />
+    <meta property="og:title" content="3D Print Time &amp; Filament Estimator | Formline Studio" />
+    <meta property="og:description" content="Rough filament mass and time from solid part volume and infill. Not a slicer replacement." />
+    <meta property="og:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="3D Print Time &amp; Filament Estimator | Formline Studio" />
+    <meta name="twitter:description" content="Rough filament mass and time from solid part volume and infill. Not a slicer replacement." />
+    <meta name="twitter:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"Print Time and Filament Estimator","url":"https://exxylxx.github.io/formline-tools/print-time-filament-calculator/","description":"Rough 3D-print filament mass and time from solid part volume and infill. Not a slicer replacement.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Formline Studio","url":"https://exxylxx.github.io/formline-tools/"}}</script>
+    <link rel="stylesheet" href="../assets/seo.css">
+    <script src="../assets/print-est.js" defer></script>
+  </head>
+  <body class="fl-fit">
+    <header class="fl-top"><div class="fl-wrap fl-topin"><a class="fl-brand" href="../">Formline Studio</a><nav aria-label="Calculators"><a href="../iso-2768-tolerance-calculator/">ISO 2768</a><a href="../iso-286-fit-calculator/">ISO 286</a><a href="../cad-material-weight-calculator/">Weight</a><a href="../3d-print-cost-calculator/">Print cost</a><a href="../heat-set-insert-screw-hole-sizes/" >Inserts &amp; screws</a><a href="../print-time-filament-calculator/" aria-current="page">Print time</a></nav>
+    <a class="fl-btn sm" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=print-time-filament-calculator" target="_blank" rel="noopener noreferrer">Hire on Fiverr</a></div></header>
+    <main class="fl-wrap">
+      <p class="fl-kicker">Maker tools</p>
+      <h1>Print time and filament estimator</h1>
+      <p class="fl-lead">Enter the solid volume of the part (from your CAD properties or a mesh-volume check) to get a <strong>range</strong> for filament mass and extrusion time. This is not a slice. Walls, top and bottom layers, travel moves and supports are invisible here — use a slicer for a figure you can quote or pack.</p>
+      <form id="estform" class="fl-card" onsubmit="return false">
+        <label>Solid volume (cm³)<input id="vol" type="number" inputmode="decimal" min="0" step="any" value="76"></label>
+        <label>Material
+          <select id="mat">
+            <option value="PLA" selected>PLA (1.24 g/cm³)</option>
+            <option value="PETG">PETG (1.27 g/cm³)</option>
+            <option value="ABS">ABS (1.04 g/cm³)</option>
+            <option value="ASA">ASA (1.07 g/cm³)</option>
+            <option value="TPU">TPU (1.20 g/cm³)</option>
+            <option value="Nylon">Nylon (1.14 g/cm³)</option>
+            <option value="custom">Custom density</option>
+          </select>
+        </label>
+        <label id="densrow" hidden>Density (g/cm³)<input id="dens" type="number" inputmode="decimal" min="0" step="any" value="1.24"></label>
+        <label>Infill (%)<input id="infill" type="number" inputmode="decimal" min="0" max="100" step="any" value="25"></label>
+        <label>Volumetric extrusion rate (mm³/s)<input id="rate" type="number" inputmode="decimal" min="0" step="any" value="8"></label>
+      </form>
+      <div id="estresult" class="fl-card" aria-live="polite"><p>Loading…</p></div>
+      <noscript><p>This estimator needs JavaScript. As a manual check: mass at 100 % infill (g) = volume (cm³) × density (g/cm³).</p></noscript>
+    </main>
+    <section class="fl-seo" aria-label="Notes"><div class="fl-wrap">
+      <h2>How to read the result</h2>
+      <ul>
+        <li><strong>Solid mass</strong> is volume × density — what the part would weigh if printed 100 % solid, with no wasted travel.</li>
+        <li><strong>Infill-only mass</strong> is that figure multiplied by your infill fraction. Real parts are heavier, because perimeters, tops and bottoms are nearly solid.</li>
+        <li><strong>Time</strong> is extruded volume divided by the volumetric rate you entered. It ignores travel, retractions, layer changes, accelerations and any support. A typical stock 0.4 mm profile often sits around 8–12 mm³/s; high-flow setups are faster. If you do not know your rate, treat the hours as an order of magnitude only.</li>
+      </ul>
+      <h2>Planned improvements</h2>
+      <p>A later version can add a client-side STL volume reader (the file would not be uploaded), a simple shell + infill model from wall count and layer height, and a link that sends the estimated mass into the existing <a href="../3d-print-cost-calculator/">3D print cost calculator</a>. Until a real slice is available, this page will keep showing a range rather than a single number.</p>
+      <h2>Related calculators</h2>
+      <ul class="fl-links">
+        <li><a href="../3d-print-cost-calculator/">3D print cost calculator</a></li>
+        <li><a href="../cad-material-weight-calculator/">CAD material weight calculator</a></li>
+        <li><a href="../heat-set-insert-screw-hole-sizes/">Heat-set insert and screw-hole sizes</a></li>
+        <li><a href="../iso-286-fit-calculator/">ISO 286 fit calculator</a></li>
+        <li><a href="../iso-2768-tolerance-calculator/">ISO 2768 tolerance calculator</a></li>
+      </ul>
+      <div class="fl-cta"><h2>Need a printable part or a drawing?</h2><p>Formline Studio models CAD parts, produces 2D engineering drawings and renders.</p>
+<p><a class="fl-btn" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&utm_medium=calc&utm_campaign=print-time-filament-calculator" target="_blank" rel="noopener noreferrer">Hire Formline Studio on Fiverr</a>
+<a class="fl-btn alt" href="https://formlinestudio.gumroad.com/l/ngafxx?utm_source=formline-tools&utm_medium=calc&utm_campaign=print-time-filament-calculator" target="_blank" rel="noopener noreferrer">Get the parametric STEP/STL desk pack on Gumroad</a></p></div>
+      <p class="fl-foot">© Formline Studio · <a href="https://github.com/exxylxx/formline-tools">Source on GitHub</a></p>
+    </div></section>
+  </body>
+</html>
