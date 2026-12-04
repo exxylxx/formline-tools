@@ -2,6 +2,11 @@
   var sel = document.getElementById('fit'), dia = document.getElementById('dia'), out = document.getElementById('result');
   var GUM = 'https://formlinestudio.gumroad.com/l/ngafxx?utm_source=formline-tools&utm_medium=calc&utm_campaign=iso-286-fit-calculator';
   ISO286.FITS.forEach(function (f) { var o = document.createElement('option'); o.value = o.textContent = f; sel.appendChild(o); });
+  var params = new URLSearchParams(window.location.search);
+  var preset = (sel.getAttribute('data-default') || params.get('fit') || '').trim();
+  if (preset && ISO286.FITS.indexOf(preset) >= 0) sel.value = preset;
+  if (params.get('d')) { var dv = Number(params.get('d')); if (dv >= 1 && dv <= 500) dia.value = dv; }
+
   function fmt(x) { return (x > 0 ? '+' : '') + (Math.round(x * 10) / 10); }
   function render() {
     try {
