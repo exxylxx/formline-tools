@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://exxylxx.github.io/formline-tools/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://exxylxx.github.io/formline-tools/iso-2768-tolerance-calculator/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://exxylxx.github.io/formline-tools/cad-material-weight-calculator/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://exxylxx.github.io/formline-tools/3d-print-cost-calculator/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://exxylxx.github.io/formline-tools/iso-286-fit-calculator/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/iso-286-fit-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/iso-286-h7-g6/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/iso-286-h7-h6/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/iso-286-h7-k6/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/iso-286-h7-p6/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/iso-286-h8-f7/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/heat-set-insert-screw-hole-sizes/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://exxylxx.github.io/formline-tools/print-time-filament-calculator/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
