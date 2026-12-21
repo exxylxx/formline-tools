@@ -1,1 +1,131 @@
-placeholder
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#efece4" />
+    <meta name="author" content="Formline Studio" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>Sheet Metal Bend Allowance &amp; Bend Deduction Calculator (K-Factor) | Formline Studio</title>
+    <meta name="description" content="Free sheet metal bend allowance calculator: bend allowance, outside setback, bend deduction and flat length from thickness, inside radius, bend angle and K-factor. Includes a worked 90° example and starting K-factor table." />
+    <link rel="canonical" href="https://exxylxx.github.io/formline-tools/sheet-metal-bend-allowance-calculator/" />
+    <meta property="og:site_name" content="Formline Studio" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://exxylxx.github.io/formline-tools/sheet-metal-bend-allowance-calculator/" />
+    <meta property="og:title" content="Sheet Metal Bend Allowance &amp; Bend Deduction Calculator (K-Factor) | Formline Studio" />
+    <meta property="og:description" content="Free sheet metal bend allowance calculator: bend allowance, outside setback, bend deduction and flat length from thickness, inside radius, bend angle and K-factor. Includes a worked 90° example and starting K-factor table." />
+    <meta property="og:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sheet Metal Bend Allowance &amp; Bend Deduction Calculator (K-Factor) | Formline Studio" />
+    <meta name="twitter:description" content="Free sheet metal bend allowance calculator: bend allowance, outside setback, bend deduction and flat length from thickness, inside radius, bend angle and K-factor. Includes a worked 90° example and starting K-factor table." />
+    <meta name="twitter:image" content="https://exxylxx.github.io/formline-tools/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"Sheet Metal Bend Allowance Calculator","url":"https://exxylxx.github.io/formline-tools/sheet-metal-bend-allowance-calculator/","description":"Free sheet metal bend allowance calculator: bend allowance, outside setback, bend deduction and flat length from thickness, inside radius, bend angle and K-factor. Includes a worked 90° example and starting K-factor table.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Formline Studio","url":"https://exxylxx.github.io/formline-tools/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is bend allowance?","acceptedAnswer":{"@type":"Answer","text":"Bend allowance is the arc length of the neutral axis through a bend. It is the material the bend itself consumes in the flat pattern. BA = A × (π/180) × (R + K × T), with A the bend angle in degrees, R the inside radius, T the thickness and K the K-factor."}},{"@type":"Question","name":"What is the difference between bend angle and included angle?","acceptedAnswer":{"@type":"Answer","text":"The bend angle is how far the flange is bent away from flat. A 90° bend leaves a 90° included angle between the flanges. A flange bent 45° from flat leaves a 135° included angle. This calculator uses the bend angle."}},{"@type":"Question","name":"Which K-factor should I use?","acceptedAnswer":{"@type":"Answer","text":"K depends on material, the inside-radius-to-thickness ratio, and the bending method. The table on this page lists generic air-bending starting points. A tested value from the shop that will form the part should replace those starting points before a flat pattern is released."}},{"@type":"Question","name":"How do I get the flat length?","acceptedAnswer":{"@type":"Answer","text":"If the outside flange dimensions are measured to the mold line, add them and subtract one bend deduction for each bend. The same length is the sum of the straight portions plus one bend allowance per bend."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Formline Studio engineering calculators","item":"https://exxylxx.github.io/formline-tools/"},{"@type":"ListItem","position":2,"name":"Sheet metal bend allowance calculator","item":"https://exxylxx.github.io/formline-tools/sheet-metal-bend-allowance-calculator/"}]}</script>
+    <link rel="stylesheet" href="../assets/seo.css" />
+    <style>
+      /* Form layout matches #fitform in seo.css (that rule only targets #fitform). */
+      #bendform{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+      #bendform label{display:grid;gap:.35rem;font-size:.85rem;color:var(--muted)}
+      #bendform input{font:inherit;font-size:1rem;padding:.55rem .6rem;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+    </style>
+  </head>
+  <body class="fl-fit">
+    <header class="fl-top"><div class="fl-wrap fl-topin"><a class="fl-brand" href="../">Formline Studio</a><nav aria-label="Calculators"><a href="../iso-2768-tolerance-calculator/">ISO 2768</a><a href="../iso-286-fit-calculator/">ISO 286</a><a href="../cad-material-weight-calculator/">Weight</a><a href="../3d-print-cost-calculator/">Print cost</a><a href="../heat-set-insert-screw-hole-sizes/">Inserts &amp; screws</a><a href="../print-time-filament-calculator/">Print time</a></nav>
+    <a class="fl-btn sm" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&amp;utm_medium=calc&amp;utm_campaign=sheet-metal-bend-allowance-calculator" target="_blank" rel="noopener noreferrer">Hire on Fiverr</a></div></header>
+    <main class="fl-wrap">
+      <p class="fl-kicker">Sheet metal flat pattern</p>
+      <h1>Sheet metal bend allowance and bend deduction calculator</h1>
+      <p class="fl-lead">Enter thickness, inside radius, bend angle and K-factor. The calculator returns bend allowance, outside setback and bend deduction. Add the two outside flange lengths if you also want the flat length of a single-bend part. Units can be millimetres or inches; keep every length in the same unit.</p>
+      <form id="bendform" class="fl-card" onsubmit="return false">
+        <label>Thickness T<input id="thk" type="number" inputmode="decimal" min="0" step="any" value="0.125"></label>
+        <label>Inside radius R<input id="rad" type="number" inputmode="decimal" min="0" step="any" value="0.156"></label>
+        <label>Bend angle A (degrees from flat)<input id="ang" type="number" inputmode="decimal" min="0.1" max="179" step="any" value="90"></label>
+        <label>K-factor<input id="kf" type="number" inputmode="decimal" min="0" max="1" step="any" value="0.43"></label>
+        <label>Outside flange 1, to the mold line (optional)<input id="f1" type="number" inputmode="decimal" min="0" step="any" value="2"></label>
+        <label>Outside flange 2, to the mold line (optional)<input id="f2" type="number" inputmode="decimal" min="0" step="any" value="3"></label>
+      </form>
+      <div id="result" class="fl-card" aria-live="polite"></div>
+      <noscript><p>This calculator needs JavaScript. The formulas and the worked example below do not.</p></noscript>
+    </main>
+    <section class="fl-seo" aria-label="Reference and FAQ"><div class="fl-wrap">
+      <h2>Formulas</h2>
+      <p>Bend angle A is in degrees, measured from flat. R and T use the same length unit.</p>
+      <ul>
+        <li>Bend allowance: BA = A × (π / 180) × (R + K × T)</li>
+        <li>Outside setback: OSSB = tan(A / 2) × (R + T)</li>
+        <li>Bend deduction: BD = 2 × OSSB − BA</li>
+        <li>Flat length of one bend, outside dimensions to the mold line: flange 1 + flange 2 − BD</li>
+      </ul>
+      <p>For bends sharper than 90°, shops and CAD systems do not all place the mold line the same way. Confirm the drawing convention before comparing flat lengths. Source for the formulas and the worked example: American Steel &amp; Aluminum, “Sheet Metal Bend Allowance and K-Factor Explained” (updated October 2026).</p>
+      <h2>Worked example: 90° L-bracket</h2>
+      <p>0.125 in mild steel, outside flanges 2.000 in and 3.000 in, inside radius 0.156 in, K = 0.43.</p>
+      <table><thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
+        <tr><th scope="row">Bend allowance</th><td>1.5708 × (0.156 + 0.43 × 0.125)</td><td>0.3295 in</td></tr>
+        <tr><th scope="row">Outside setback</th><td>tan(45°) × (0.156 + 0.125)</td><td>0.2810 in</td></tr>
+        <tr><th scope="row">Bend deduction</th><td>2 × 0.2810 − 0.3295</td><td>0.2325 in</td></tr>
+        <tr><th scope="row">Flat length</th><td>2.000 + 3.000 − 0.2325</td><td>4.768 in</td></tr>
+      </tbody></table>
+      <h2>Starting-point K-factor values (air bending)</h2>
+      <p>Generic starting points, not material constants. A shop’s tested K-factor takes priority. Bottoming, coining and grain direction change K.</p>
+      <table><thead><tr><th>Inside radius</th><th>Soft (aluminium)</th><th>Medium (mild steel)</th><th>Hard (stainless)</th></tr></thead><tbody>
+        <tr><th scope="row">0 to T</th><td>0.33</td><td>0.38</td><td>0.40</td></tr>
+        <tr><th scope="row">T to 3T</th><td>0.40</td><td>0.43</td><td>0.45</td></tr>
+        <tr><th scope="row">Over 3T</th><td>0.50</td><td>0.50</td><td>0.50</td></tr>
+      </tbody></table>
+      <h2>Frequently asked questions</h2>
+      <details open><summary>What is bend allowance?</summary><p>Bend allowance is the arc length of the neutral axis through a bend. It is the material the bend itself consumes in the flat pattern. BA = A × (π/180) × (R + K × T), with A the bend angle in degrees, R the inside radius, T the thickness and K the K-factor.</p></details><details open><summary>What is the difference between bend angle and included angle?</summary><p>The bend angle is how far the flange is bent away from flat. A 90° bend leaves a 90° included angle between the flanges. A flange bent 45° from flat leaves a 135° included angle. This calculator uses the bend angle.</p></details><details open><summary>Which K-factor should I use?</summary><p>K depends on material, the inside-radius-to-thickness ratio, and the bending method. The table on this page lists generic air-bending starting points. A tested value from the shop that will form the part should replace those starting points before a flat pattern is released.</p></details><details open><summary>How do I get the flat length?</summary><p>If the outside flange dimensions are measured to the mold line, add them and subtract one bend deduction for each bend. The same length is the sum of the straight portions plus one bend allowance per bend.</p></details>
+      <h2>Related calculators</h2>
+      <ul class="fl-links">
+        <li><a href="../iso-2768-tolerance-calculator/">ISO 2768 tolerance calculator</a></li>
+        <li><a href="../iso-286-fit-calculator/">ISO 286 fit calculator</a></li>
+        <li><a href="../cad-material-weight-calculator/">CAD material weight calculator</a></li>
+        <li><a href="../heat-set-insert-screw-hole-sizes/">Heat-set insert and screw-hole sizes</a></li>
+        <li><a href="../3d-print-cost-calculator/">3D print cost calculator</a></li>
+        <li><a href="../print-time-filament-calculator/">Print time and filament estimator</a></li>
+      </ul>
+      <div class="fl-cta"><h2>Need this part designed or drawn?</h2><p>Formline Studio turns STEP/CAD models or sketches into manufacturing-ready 2D engineering drawings, including sheet-metal flat patterns, and product renders.</p>
+<p><a class="fl-btn" href="https://www.fiverr.com/eddylee77?utm_source=formline-tools&amp;utm_medium=calc&amp;utm_campaign=sheet-metal-bend-allowance-calculator" target="_blank" rel="noopener noreferrer">Hire Formline Studio on Fiverr</a></p>
+<p class="fl-cta-sub">Fixed-price drawing packages: <a href="https://www.cadcrowd.com/service/4352-manufacturing-ready-2d-cad-drawings?utm_source=formline-tools&amp;utm_medium=calc&amp;utm_campaign=sheet-metal-bend-allowance-calculator" target="_blank" rel="noopener noreferrer">2D CAD drawings from $60</a> · <a href="https://www.cadcrowd.com/service/4353-3d-cad-product-renders?utm_source=formline-tools&amp;utm_medium=calc&amp;utm_campaign=sheet-metal-bend-allowance-calculator" target="_blank" rel="noopener noreferrer">CAD + renders from $90</a> on Cad Crowd</p></div>
+      <p class="fl-foot">© Formline Studio · <a href="https://github.com/exxylxx/formline-tools">Source on GitHub</a></p>
+    </div></section>
+    <script>
+    (function () {
+      var ids = ["thk", "rad", "ang", "kf", "f1", "f2"];
+      function num(id) {
+        var v = document.getElementById(id).value;
+        if (v === "") return null;
+        var n = Number(v);
+        return Number.isFinite(n) ? n : null;
+      }
+      function fmt(n) { return (Math.round(n * 10000) / 10000).toFixed(4); }
+      function calc() {
+        var T = num("thk"), R = num("rad"), A = num("ang"), K = num("kf"), f1 = num("f1"), f2 = num("f2");
+        var out = document.getElementById("result");
+        if (T === null || R === null || A === null || K === null || T <= 0 || R < 0 || A <= 0 || A >= 180 || K < 0 || K > 1) {
+          out.innerHTML = "<p>Enter a thickness above 0, an inside radius of 0 or more, a bend angle between 0 and 180 degrees, and a K-factor from 0 to 1.</p>";
+          return;
+        }
+        var rad = A * Math.PI / 180;
+        var BA = rad * (R + K * T);
+        var OSSB = Math.tan((A / 2) * Math.PI / 180) * (R + T);
+        var BD = 2 * OSSB - BA;
+        var html = "<p><strong>Bend allowance</strong> " + fmt(BA) + "</p>"
+          + "<p><strong>Outside setback</strong> " + fmt(OSSB) + "</p>"
+          + "<p><strong>Bend deduction</strong> " + fmt(BD) + "</p>";
+        if (f1 !== null && f2 !== null && f1 > 0 && f2 > 0) {
+          html += "<p><strong>Flat length</strong> " + fmt(f1 + f2 - BD) + " (flange 1 + flange 2 − bend deduction, one bend)</p>";
+        }
+        html += "<p>Same length unit as the inputs. Verify the K-factor and the mold-line convention with the shop before releasing a flat pattern.</p>";
+        out.innerHTML = html;
+      }
+      ids.forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+    </script>
+  </body>
+</html>
