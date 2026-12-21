@@ -13,6 +13,7 @@ Live site: https://exxylxx.github.io/formline-tools/
 - [3D print cost calculator](https://exxylxx.github.io/formline-tools/3d-print-cost-calculator/) — itemised cost and margin quote.
 - [Print time and filament estimator](https://exxylxx.github.io/formline-tools/print-time-filament-calculator/).
 - [Heat-set insert and screw hole sizes](https://exxylxx.github.io/formline-tools/heat-set-insert-screw-hole-sizes/) — ISO 273 clearance holes, metric tap drills, Ruthex and CNC Kitchen insert holes M2–M6.
+- [Sheet metal bend allowance calculator](https://exxylxx.github.io/formline-tools/sheet-metal-bend-allowance-calculator/) — bend allowance, outside setback, bend deduction and flat length from K-factor.
 
 ## Formline Studio
 
